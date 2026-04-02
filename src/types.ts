@@ -4,6 +4,22 @@ export interface AuditConfig {
   baseUrl: string;
   /** API endpoint names to audit. Defaults to the standard set. */
   endpoints?: string[];
+  /** Page paths to audit. Defaults to the standard set. */
+  pages?: string[];
+}
+
+/** Combined report from all three pipeline layers. */
+export interface AuditReport {
+  /** ISO timestamp of when the report was generated. */
+  timestamp: string;
+  /** Base URL that was audited. */
+  baseUrl: string;
+  /** Layer 1: API endpoint health results. */
+  apiHealth: ApiAuditEntry[];
+  /** Layer 2: Console errors and failed requests per page. */
+  consoleErrors: PageConsoleReport[];
+  /** Layer 3: Compressed accessibility tree per page. */
+  accessibility: A11yPageReport[];
 }
 
 /** Result of auditing a single API endpoint. */
@@ -90,4 +106,11 @@ export interface A11yPageReport {
   errors: string[];
   /** Empty state indicators found on the page. */
   emptyStates: string[];
+}
+
+/** Injectable layer functions for the pipeline. */
+export interface PipelineLayers {
+  auditApi: (config: AuditConfig) => Promise<ApiAuditEntry[]>;
+  captureConsole: (config: ConsoleCaptureConfig) => Promise<PageConsoleReport[]>;
+  extractA11y: (config: A11yExtractConfig) => Promise<A11yPageReport[]>;
 }
