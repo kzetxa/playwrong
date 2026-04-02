@@ -91,7 +91,15 @@ export async function extractA11yTree(
 
   try {
     for (const pagePath of config.pages) {
+      const baseHost = new URL(config.baseUrl).hostname;
       const context = await browser.newContext();
+      if (config.cookie) {
+        const cookies = config.cookie.split(";").map((c) => {
+          const [name, ...rest] = c.trim().split("=");
+          return { name: name!, value: rest.join("="), domain: baseHost, path: "/" };
+        });
+        await context.addCookies(cookies);
+      }
       const page = await context.newPage();
 
       const url = `${config.baseUrl}${pagePath}`;

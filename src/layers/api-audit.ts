@@ -16,7 +16,9 @@ export async function auditApiEndpoints(
     const start = performance.now();
 
     try {
-      const res = await fetch(url);
+      const headers: Record<string, string> = {};
+      if (config.cookie) headers["Cookie"] = config.cookie;
+      const res = await fetch(url, { headers });
       const elapsed = performance.now() - start;
 
       let responseShape: Record<string, string> | null = null;

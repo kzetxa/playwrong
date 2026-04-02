@@ -28,16 +28,19 @@ export async function runPipeline(
   const apiHealth = await layers.auditApi({
     baseUrl: config.baseUrl,
     endpoints,
+    cookie: config.cookie,
   });
 
   const consoleErrors = await layers.captureConsole({
     baseUrl: config.baseUrl,
     pages,
+    cookie: config.cookie,
   });
 
   const accessibility = await layers.extractA11y({
     baseUrl: config.baseUrl,
     pages,
+    cookie: config.cookie,
   });
 
   const durationMs = Math.round(performance.now() - start);

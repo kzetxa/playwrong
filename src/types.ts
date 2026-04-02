@@ -6,6 +6,8 @@ export interface AuditConfig {
   endpoints?: string[];
   /** Page paths to audit. Defaults to the standard set. */
   pages?: string[];
+  /** Raw Cookie header value for authenticated requests (e.g. "session=abc123"). */
+  cookie?: string;
 }
 
 /** Combined report from all three pipeline layers. */
@@ -54,6 +56,8 @@ export interface ConsoleCaptureConfig {
   baseUrl: string;
   /** Page paths to navigate and capture errors from. */
   pages: string[];
+  /** Raw Cookie header value for authenticated page access. */
+  cookie?: string;
 }
 
 /** Default API endpoints to audit. */
@@ -82,6 +86,8 @@ export interface A11yExtractConfig {
   baseUrl: string;
   /** Page paths to extract accessibility trees from. */
   pages: string[];
+  /** Raw Cookie header value for authenticated page access. */
+  cookie?: string;
 }
 
 /** A link extracted from the accessibility tree. */
