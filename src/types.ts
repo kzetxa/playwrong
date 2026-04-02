@@ -14,6 +14,8 @@ export interface AuditReport {
   timestamp: string;
   /** Base URL that was audited. */
   baseUrl: string;
+  /** Total pipeline execution time in milliseconds. */
+  durationMs: number;
   /** Layer 1: API endpoint health results. */
   apiHealth: ApiAuditEntry[];
   /** Layer 2: Console errors and failed requests per page. */

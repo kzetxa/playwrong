@@ -20,6 +20,8 @@ export async function runPipeline(
   config: AuditConfig,
   layers: PipelineLayers = defaultLayers,
 ): Promise<AuditReport> {
+  const start = performance.now();
+
   const endpoints = config.endpoints ?? [...DEFAULT_ENDPOINTS];
   const pages = config.pages ?? [...DEFAULT_PAGES];
 
@@ -38,9 +40,12 @@ export async function runPipeline(
     pages,
   });
 
+  const durationMs = Math.round(performance.now() - start);
+
   return {
     timestamp: new Date().toISOString(),
     baseUrl: config.baseUrl,
+    durationMs,
     apiHealth,
     consoleErrors,
     accessibility,
