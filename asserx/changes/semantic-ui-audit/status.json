@@ -1,0 +1,90 @@
+{
+  "change_id": "semantic-ui-audit",
+  "spec_hash": "114ea65be9a93f7da9691a88fcaab62222264dd7ec2991ba98c2116358014ae5",
+  "phase": "validated",
+  "started_at": "2026-04-02T00:00:00Z",
+  "completed_at": null,
+  "spec_valid": true,
+  "test_command": "bun test",
+  "order": ["SC-1", "SC-2", "SC-3", "SC-4", "SC-5", "SC-6", "SC-7", "SC-8"],
+  "current_scenario": "SC-1",
+  "fail_fast_limit": 3,
+  "coverage": {
+    "REQ-1": { "priority": "MUST", "scenarios": ["SC-1", "SC-2"], "status": "pending" },
+    "REQ-2": { "priority": "MUST", "scenarios": ["SC-3"], "status": "pending" },
+    "REQ-3": { "priority": "MUST", "scenarios": ["SC-4"], "status": "pending" },
+    "REQ-4": { "priority": "MUST", "scenarios": ["SC-5"], "status": "pending" },
+    "REQ-5": { "priority": "MUST", "scenarios": ["SC-6"], "status": "pending" },
+    "REQ-6": { "priority": "MUST", "scenarios": ["SC-2"], "status": "pending" },
+    "REQ-7": { "priority": "MUST", "scenarios": ["SC-7"], "status": "pending" },
+    "REQ-8": { "priority": "MUST", "scenarios": ["SC-3", "SC-5"], "status": "pending" },
+    "REQ-9": { "priority": "MUST", "scenarios": ["SC-8"], "status": "pending" },
+    "REQ-10": { "priority": "SHOULD", "scenarios": [], "status": "pending" }
+  },
+  "scenarios": {
+    "SC-1": {
+      "status": "pending",
+      "test_file": null,
+      "impl_files": [],
+      "commit_sha": null,
+      "attempts": 0,
+      "timestamp": null
+    },
+    "SC-2": {
+      "status": "pending",
+      "test_file": null,
+      "impl_files": [],
+      "commit_sha": null,
+      "attempts": 0,
+      "timestamp": null
+    },
+    "SC-3": {
+      "status": "pending",
+      "test_file": null,
+      "impl_files": [],
+      "commit_sha": null,
+      "attempts": 0,
+      "timestamp": null
+    },
+    "SC-4": {
+      "status": "pending",
+      "test_file": null,
+      "impl_files": [],
+      "commit_sha": null,
+      "attempts": 0,
+      "timestamp": null
+    },
+    "SC-5": {
+      "status": "pending",
+      "test_file": null,
+      "impl_files": [],
+      "commit_sha": null,
+      "attempts": 0,
+      "timestamp": null
+    },
+    "SC-6": {
+      "status": "pending",
+      "test_file": null,
+      "impl_files": [],
+      "commit_sha": null,
+      "attempts": 0,
+      "timestamp": null
+    },
+    "SC-7": {
+      "status": "pending",
+      "test_file": null,
+      "impl_files": [],
+      "commit_sha": null,
+      "attempts": 0,
+      "timestamp": null
+    },
+    "SC-8": {
+      "status": "pending",
+      "test_file": null,
+      "impl_files": [],
+      "commit_sha": null,
+      "attempts": 0,
+      "timestamp": null
+    }
+  }
+}
