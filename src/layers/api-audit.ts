@@ -25,6 +25,10 @@ export async function auditApiEndpoints(
       try {
         const body = await res.json();
         responseShape = summarizeShape(body);
+
+        if (!res.ok) {
+          error = extractErrorMessage(body) ?? `HTTP ${res.status}`;
+        }
       } catch {
         // Response was not valid JSON
         if (!res.ok) {
@@ -56,6 +60,21 @@ export async function auditApiEndpoints(
   }
 
   return results;
+}
+
+/** Extract an error message from a JSON response body. */
+function extractErrorMessage(body: unknown): string | null {
+  if (body === null || typeof body !== "object" || Array.isArray(body)) {
+    return null;
+  }
+  const obj = body as Record<string, unknown>;
+  // Check common error-message field names
+  for (const key of ["error", "message", "error_message", "detail"]) {
+    if (typeof obj[key] === "string" && obj[key].length > 0) {
+      return obj[key] as string;
+    }
+  }
+  return null;
 }
 
 /** Summarize the shape of a JSON value as a Record<string, type>. */
