@@ -57,3 +57,37 @@ export const DEFAULT_PAGES = [
   "/feedback",
   "/settings",
 ] as const;
+
+/** Configuration for Layer 3 accessibility tree extraction. */
+export interface A11yExtractConfig {
+  /** Base URL of the target application. */
+  baseUrl: string;
+  /** Page paths to extract accessibility trees from. */
+  pages: string[];
+}
+
+/** A link extracted from the accessibility tree. */
+export interface A11yLink {
+  /** Visible text of the link. */
+  text: string;
+  /** href attribute if available. */
+  href?: string;
+}
+
+/** Compressed accessibility tree report for a single page. */
+export interface A11yPageReport {
+  /** The page URL that was analyzed. */
+  page: string;
+  /** Heading text content extracted from the a11y tree. */
+  headings: string[];
+  /** Button labels extracted from the a11y tree. */
+  buttons: string[];
+  /** Input labels extracted from the a11y tree. */
+  inputs: string[];
+  /** Links extracted from the a11y tree. */
+  links: A11yLink[];
+  /** Error indicators (alerts, aria-invalid, etc.). */
+  errors: string[];
+  /** Empty state indicators found on the page. */
+  emptyStates: string[];
+}
