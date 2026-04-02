@@ -20,6 +20,24 @@ export interface ApiAuditEntry {
   error: string | null;
 }
 
+/** Result of capturing console errors and failed requests for a single page. */
+export interface PageConsoleReport {
+  /** The page URL that was navigated to. */
+  page: string;
+  /** Console error messages captured on the page. */
+  consoleErrors: string[];
+  /** URLs of failed network requests. */
+  failedRequests: string[];
+}
+
+/** Configuration for Layer 2 console capture. */
+export interface ConsoleCaptureConfig {
+  /** Base URL of the target application. */
+  baseUrl: string;
+  /** Page paths to navigate and capture errors from. */
+  pages: string[];
+}
+
 /** Default API endpoints to audit. */
 export const DEFAULT_ENDPOINTS = [
   "health",
@@ -28,4 +46,14 @@ export const DEFAULT_ENDPOINTS = [
   "feedback",
   "broker",
   "explore",
+] as const;
+
+/** Default page paths to audit. */
+export const DEFAULT_PAGES = [
+  "/dashboard",
+  "/council",
+  "/explore",
+  "/execute",
+  "/feedback",
+  "/settings",
 ] as const;
