@@ -63,11 +63,11 @@ export interface ConsoleCaptureConfig {
 /** Default API endpoints to audit. */
 export const DEFAULT_ENDPOINTS = [
   "health",
-  "council",
-  "execute",
-  "feedback",
-  "broker",
-  "explore",
+  "council/latest",
+  "execute/proposals",
+  "feedback/calibration",
+  "broker/status",
+  "public/stats",
 ] as const;
 
 /** Default page paths to audit. */
