@@ -1,5 +1,30 @@
-import { chromium } from "playwright";
+import { chromium, type Page } from "playwright";
 import type { ConsoleCaptureConfig, PageConsoleReport } from "../types.ts";
+
+/**
+ * Attach console error and failed request listeners to a Playwright page.
+ * Returns mutable arrays that accumulate errors as the page runs.
+ * Call this before navigation to capture all events.
+ */
+export function attachErrorListeners(page: Page): {
+  consoleErrors: string[];
+  failedRequests: string[];
+} {
+  const consoleErrors: string[] = [];
+  const failedRequests: string[] = [];
+
+  page.on("console", (msg) => {
+    if (msg.type() === "error") {
+      consoleErrors.push(msg.text());
+    }
+  });
+
+  page.on("requestfailed", (request) => {
+    failedRequests.push(request.url());
+  });
+
+  return { consoleErrors, failedRequests };
+}
 
 /**
  * Layer 2: Navigate each page with Playwright listeners active,

@@ -12,7 +12,7 @@ import type { A11yExtractConfig, A11yLink, A11yPageReport } from "../types.ts";
  *   - textbox "Username"
  *   - alert "Error message"
  */
-function parseAriaSnapshot(snapshot: string): Omit<A11yPageReport, "page"> {
+export function parseAriaSnapshot(snapshot: string): Omit<A11yPageReport, "page"> {
   const headings: string[] = [];
   const buttons: string[] = [];
   const inputs: string[] = [];
