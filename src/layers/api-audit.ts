@@ -65,7 +65,7 @@ export async function auditApiEndpoints(
 }
 
 /** Extract an error message from a JSON response body. */
-function extractErrorMessage(body: unknown): string | null {
+export function extractErrorMessage(body: unknown): string | null {
   if (body === null || typeof body !== "object" || Array.isArray(body)) {
     return null;
   }
@@ -80,7 +80,7 @@ function extractErrorMessage(body: unknown): string | null {
 }
 
 /** Summarize the shape of a JSON value as a Record<string, type>. */
-function summarizeShape(value: unknown): Record<string, string> {
+export function summarizeShape(value: unknown): Record<string, string> {
   if (value === null) return { _root: "null" };
   if (Array.isArray(value)) return { _root: "array" };
   if (typeof value !== "object") return { _root: typeof value };
